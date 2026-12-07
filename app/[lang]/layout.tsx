@@ -4,7 +4,6 @@ import Footer from "@/components/Footer";
 import { HTML_LANG, LOCALES } from "@/lib/i18n";
 import { LocaleProvider } from "@/lib/i18n/client";
 import { getDict, getLocale } from "@/lib/i18n/server";
-import { SITE } from "@/lib/site";
 import "../globals.css";
 
 // 在 build 时预先生成三种语言的页面：/zh、/en、/ms
@@ -16,8 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getDict();
   return {
     title: {
-      default: `${SITE.name} | ${t.site.tagline}`,
-      template: `%s | ${SITE.name}`,
+      default: `${t.site.name} | ${t.site.tagline}`,
+      template: `%s | ${t.site.name}`,
     },
     description: t.site.description,
   };

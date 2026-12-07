@@ -2,6 +2,7 @@ import type { Dictionary } from "./zh";
 
 const ms: Dictionary = {
   site: {
+    name: "Nongshan",
     tagline: "Baja Khas Durian",
     description:
       "Baja organik, baja sebatian dan baja daun yang direka khas untuk kebun durian, menjaga pokok anda dari awal tanam hingga musim tuai.",

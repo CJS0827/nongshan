@@ -11,7 +11,7 @@ export default async function Footer() {
     <footer className="bg-forest-900 text-forest-100">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3 sm:px-6">
         <div>
-          <p className="text-lg font-bold text-white">{SITE.name}</p>
+          <p className="text-lg font-bold text-white">{t.site.name}</p>
           <p className="mt-2 text-sm leading-relaxed text-forest-100/80">{t.site.description}</p>
         </div>
 
@@ -45,7 +45,7 @@ export default async function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 py-4 text-center text-xs text-forest-100/60">
-        © {SITE.name}. {t.footer.rights}
+        © {t.site.name}. {t.footer.rights}
         <span className="mx-2">·</span>
         <Link href={localePath(locale, "/admin")} className="hover:text-white">
           {t.admin.footerLink}

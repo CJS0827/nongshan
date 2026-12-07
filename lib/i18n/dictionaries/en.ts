@@ -2,6 +2,7 @@ import type { Dictionary } from "./zh";
 
 const en: Dictionary = {
   site: {
+    name: "Nongshan",
     tagline: "Durian Fertilizer Specialists",
     description:
       "Organic, compound and foliar fertilizers made for durian orchards, caring for your trees from planting to harvest.",

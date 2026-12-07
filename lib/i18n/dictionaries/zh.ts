@@ -2,6 +2,7 @@
 
 const zh = {
   site: {
+    name: "农山",
     tagline: "榴莲专用肥料",
     description: "专为榴莲园设计的有机肥、复合肥与叶面肥，从幼树到收成全程照顾。",
     location: "马来西亚",

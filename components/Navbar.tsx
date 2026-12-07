@@ -7,7 +7,6 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useCart } from "@/lib/cart";
 import { getDictionary, localePath } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
-import { SITE } from "@/lib/site";
 
 export default function Navbar() {
   const locale = useLocale();
@@ -26,10 +25,10 @@ export default function Navbar() {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
         <Link href={home} className="flex min-w-0 items-center gap-2">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-forest-800 text-sm font-bold text-gold-400">
-            JR
+            农
           </span>
           <span className="min-w-0 leading-tight">
-            <span className="block font-bold text-forest-900">{SITE.name}</span>
+            <span className="block font-bold text-forest-900">{t.site.name}</span>
             <span className="hidden truncate text-xs text-soil sm:block">{t.site.tagline}</span>
           </span>
         </Link>
