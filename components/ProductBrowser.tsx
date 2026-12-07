@@ -7,13 +7,13 @@ import { useLocale } from "@/lib/i18n/client";
 import {
   CATEGORIES,
   localizeProduct,
-  PRODUCTS,
   STAGES,
   type Category,
   type GrowthStage,
+  type Product,
 } from "@/lib/products";
 
-export default function ProductBrowser() {
+export default function ProductBrowser({ products: all }: { products: Product[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -32,7 +32,7 @@ export default function ProductBrowser() {
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   }
 
-  const products = PRODUCTS.filter(
+  const products = all.filter(
     (p) => (!category || p.category === category) && (!stage || p.stages.includes(stage)),
   ).map((p) => localizeProduct(p, locale));
 

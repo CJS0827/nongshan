@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import AddToCartButton from "@/components/AddToCartButton";
+import ProductImage from "@/components/ProductImage";
 import { formatPrice } from "@/lib/format";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import type { LocalizedProduct } from "@/lib/products";
@@ -13,12 +13,11 @@ export default function ProductCard({ product, locale }: { product: LocalizedPro
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-forest-900/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <Link href={href} className="relative block aspect-square bg-forest-50">
-        <Image
+        <ProductImage
           src={product.image}
           alt={product.name}
-          fill
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition duration-300 group-hover:scale-[1.03]"
+          className="transition duration-300 group-hover:scale-[1.03]"
         />
         <span className="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-forest-800">
           {t.categories[product.category]}

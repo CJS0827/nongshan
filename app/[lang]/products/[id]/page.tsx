@@ -1,30 +1,44 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import AddToCartButton from "@/components/AddToCartButton";
+import ProductImage from "@/components/ProductImage";
 import { formatPrice } from "@/lib/format";
 import { getDictionary, localePath } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/server";
-import { getProduct, localizeProduct, PRODUCTS } from "@/lib/products";
+import { getPublishedProduct, getPublishedProducts } from "@/lib/data/products";
+import { localizeProduct } from "@/lib/products";
 import { whatsappLink } from "@/lib/site";
 
 // 在 build 时预先生成每个产品的页面（每种语言都会生成）
-export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ id: p.id }));
+// 之后新增的产品会在第一次被访问时生成
+export async function generateStaticParams() {
+  const products = await getPublishedProducts();
+  return products.map((p) => ({ id: p.id }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/products/[id]">): Promise<Metadata> {
   const { id } = await params;
-  const product = getProduct(id);
+  const product = await getPublishedProduct(id);
   if (!product) return {};
   const locale = await getLocale();
   return { title: product.name[locale], description: product.shortDesc[locale] };
 }
 
-export default async function ProductPage({ params }: PageProps<"/[lang]/products/[id]">) {
+// 产品 ID 来自网址，要放在 Suspense 里读取：
+// 这样管理员修改产品、或新增产品后，页面才能在服务器上重新生成（Cache Components 的规定）
+export default function ProductPage({ params }: PageProps<"/[lang]/products/[id]">) {
+  return (
+    <Suspense fallback={<div className="mx-auto h-[36rem] max-w-6xl animate-pulse px-4 py-10 sm:px-6" />}>
+      <ProductDetail params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductDetail({ params }: Pick<PageProps<"/[lang]/products/[id]">, "params">) {
   const { id } = await params;
-  const raw = getProduct(id);
+  const raw = await getPublishedProduct(id);
   if (!raw) notFound();
 
   const locale = await getLocale();
@@ -43,14 +57,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
 
       <div className="mt-6 grid gap-10 lg:grid-cols-2">
         <div className="relative aspect-square overflow-hidden rounded-3xl bg-forest-50">
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
+          <ProductImage src={product.image} alt={product.name} priority sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
 
         <div>

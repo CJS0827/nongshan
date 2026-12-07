@@ -46,6 +46,10 @@ export default async function Footer() {
       </div>
       <div className="border-t border-white/10 py-4 text-center text-xs text-forest-100/60">
         © {SITE.name}. {t.footer.rights}
+        <span className="mx-2">·</span>
+        <Link href={localePath(locale, "/admin")} className="hover:text-white">
+          {t.admin.footerLink}
+        </Link>
       </div>
     </footer>
   );

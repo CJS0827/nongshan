@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { HTML_LANG, LOCALES } from "@/lib/i18n";
+import { LocaleProvider } from "@/lib/i18n/client";
 import { getDict, getLocale } from "@/lib/i18n/server";
 import { SITE } from "@/lib/site";
 import "../globals.css";
@@ -28,9 +29,11 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html lang={HTML_LANG[locale]} className="h-full antialiased">
       <body className="flex min-h-full flex-col font-sans">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <LocaleProvider locale={locale}>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </LocaleProvider>
       </body>
     </html>
   );

@@ -1,17 +1,24 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { useEffect } from "react";
 import { QuantityInput } from "@/components/AddToCartButton";
+import ProductImage from "@/components/ProductImage";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { getDictionary, localePath } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
+import type { Product } from "@/lib/products";
 
-export default function CartView() {
+export default function CartView({ catalog }: { catalog: Product[] }) {
   const locale = useLocale();
   const t = getDictionary(locale).cart;
-  const { lines, subtotal, count, setQty, remove } = useCart();
+  const { lines, subtotal, setQty, remove, prune } = useCart(catalog);
+
+  // 产品已下架或删除的话，从购物车移除
+  useEffect(() => {
+    prune(new Set(catalog.map((p) => p.id)));
+  }, [catalog, prune]);
 
   if (lines.length === 0) {
     return (
@@ -37,7 +44,7 @@ export default function CartView() {
           return (
             <li key={id} className="flex gap-4 p-4 sm:p-6">
               <Link href={href} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-forest-50">
-                <Image src={product.image} alt={name} fill sizes="96px" className="object-cover" />
+                <ProductImage src={product.image} alt={name} sizes="96px" />
               </Link>
               <div className="flex flex-1 flex-col justify-between gap-3 sm:flex-row sm:items-center">
                 <div>
@@ -65,7 +72,7 @@ export default function CartView() {
         <h2 className="font-bold text-forest-900">{t.summary}</h2>
         <dl className="mt-4 space-y-2 text-sm">
           <div className="flex justify-between">
-            <dt className="text-gray-600">{t.items(count)}</dt>
+            <dt className="text-gray-600">{t.items(lines.reduce((n, l) => n + l.qty, 0))}</dt>
             <dd>{formatPrice(subtotal)}</dd>
           </div>
           <div className="flex justify-between gap-4">

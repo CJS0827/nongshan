@@ -19,7 +19,6 @@ export default function LanguageSwitcher() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const t = getDictionary(locale).nav;
 
   // 点菜单外面或按 Esc 关闭
   useEffect(() => {
@@ -46,20 +45,7 @@ export default function LanguageSwitcher() {
 
   return (
     <div ref={ref} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-label={t.language}
-        className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-forest-800 ring-1 ring-forest-900/15 transition hover:bg-forest-50"
-      >
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
-        </svg>
-        {LOCALE_SHORT[locale]}
-      </button>
+      <SwitcherButton open={open} onClick={() => setOpen((o) => !o)} />
 
       {open && (
         <ul
@@ -89,3 +75,27 @@ export default function LanguageSwitcher() {
     </div>
   );
 }
+
+/** 语言按钮本身（不需要网址，所以也用作加载中的占位） */
+function SwitcherButton({ open = false, onClick }: { open?: boolean; onClick?: () => void }) {
+  const locale = useLocale();
+  const t = getDictionary(locale).nav;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-haspopup="menu"
+      aria-expanded={open}
+      aria-label={t.language}
+      className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-forest-800 ring-1 ring-forest-900/15 transition hover:bg-forest-50"
+    >
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+      </svg>
+      {LOCALE_SHORT[locale]}
+    </button>
+  );
+}
+
+LanguageSwitcher.Button = SwitcherButton;

@@ -2,13 +2,15 @@ import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import { getDictionary, localePath } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/server";
-import { getFeaturedProducts, localizeProduct, PRODUCTS, STAGES } from "@/lib/products";
+import { getFeaturedProducts, getPublishedProducts } from "@/lib/data/products";
+import { localizeProduct, STAGES } from "@/lib/products";
 import { whatsappLink } from "@/lib/site";
 
 export default async function Home() {
   const locale = await getLocale();
   const t = getDictionary(locale);
-  const featured = getFeaturedProducts().map((p) => localizeProduct(p, locale));
+  const [featuredRaw, all] = await Promise.all([getFeaturedProducts(), getPublishedProducts()]);
+  const featured = featuredRaw.map((p) => localizeProduct(p, locale));
 
   return (
     <>
@@ -71,7 +73,7 @@ export default async function Home() {
             href={localePath(locale, "/products")}
             className="shrink-0 text-sm font-semibold text-forest-700 hover:underline"
           >
-            {t.home.viewAll(PRODUCTS.length)}
+            {t.home.viewAll(all.length)}
           </Link>
         </div>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

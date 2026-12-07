@@ -1,12 +1,18 @@
 "use client";
 
-// 客户端组件用：从网址读取当前语言。
-import { useParams } from "next/navigation";
-import { DEFAULT_LOCALE, getDictionary, hasLocale, LOCALE_COOKIE, type Locale } from "./index";
+// 客户端组件用：当前语言由 app/[lang]/layout.tsx 通过 LocaleProvider 传进来。
+// （不用 useParams 读网址，因为那样遇到 /admin/products/[id] 这种网址会无法预先生成页面）
+import { createContext, createElement, use, type ReactNode } from "react";
+import { DEFAULT_LOCALE, getDictionary, LOCALE_COOKIE, type Locale } from "./index";
+
+const LocaleContext = createContext<Locale>(DEFAULT_LOCALE);
+
+export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
+  return createElement(LocaleContext, { value: locale }, children);
+}
 
 export function useLocale(): Locale {
-  const { lang } = useParams<{ lang?: string }>();
-  return hasLocale(lang) ? lang : DEFAULT_LOCALE;
+  return use(LocaleContext);
 }
 
 export function useDict() {

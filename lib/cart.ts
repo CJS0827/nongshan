@@ -4,7 +4,7 @@
 // 只保存「产品 id + 数量」，价格永远从产品资料读取，避免被人改价格。
 
 import { useSyncExternalStore } from "react";
-import { getProduct, type Product } from "./products";
+import type { Product } from "./products";
 
 export type CartItem = { id: string; qty: number };
 export type CartLine = CartItem & { product: Product; lineTotal: number };
@@ -22,7 +22,7 @@ function sanitize(value: unknown): CartItem[] {
   return value
     .filter(
       (i): i is CartItem =>
-        typeof i?.id === "string" && Number.isInteger(i?.qty) && i.qty > 0 && !!getProduct(i.id),
+        typeof i?.id === "string" && Number.isInteger(i?.qty) && i.qty > 0,
     )
     .map((i) => ({ id: i.id, qty: Math.min(i.qty, MAX_QTY) }));
 }
@@ -99,19 +99,28 @@ export const cartActions = {
   clear() {
     save(EMPTY);
   },
+  /** 移除已下架或已删除的产品 */
+  prune(validIds: Set<string>) {
+    load();
+    if (items.some((i) => !validIds.has(i.id))) save(items.filter((i) => validIds.has(i.id)));
+  },
 };
 
-export function useCart() {
+/**
+ * catalog：目前上架的产品（购物车页面从服务器传进来）。
+ * 没传的话（例如导航栏只需要数量）lines 会是空的。
+ */
+export function useCart(catalog?: Product[]) {
   const cartItems = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const lines: CartLine[] = cartItems.flatMap((item) => {
-    const product = getProduct(item.id);
+    const product = catalog?.find((p) => p.id === item.id);
     return product ? [{ ...item, product, lineTotal: product.price * item.qty }] : [];
   });
 
   return {
     lines,
-    count: lines.reduce((sum, l) => sum + l.qty, 0),
+    count: cartItems.reduce((sum, i) => sum + i.qty, 0),
     subtotal: lines.reduce((sum, l) => sum + l.lineTotal, 0),
     ...cartActions,
   };

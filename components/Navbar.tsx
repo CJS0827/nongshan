@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useCart } from "@/lib/cart";
 import { getDictionary, localePath } from "@/lib/i18n";
@@ -9,7 +10,6 @@ import { useLocale } from "@/lib/i18n/client";
 import { SITE } from "@/lib/site";
 
 export default function Navbar() {
-  const pathname = usePathname();
   const locale = useLocale();
   const t = getDictionary(locale);
   const { count } = useCart();
@@ -35,22 +35,14 @@ export default function Navbar() {
         </Link>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-3">
-          {links.map((link) => {
-            const active = link.href === home ? pathname === home : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`${link.className} rounded-full px-3 py-2 text-sm font-medium transition ${
-                  active ? "bg-forest-100 text-forest-900" : "text-forest-800 hover:bg-forest-50"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+          {/* 网址要到请求时才知道的页面（例如管理后台），先显示没有高亮的版本 */}
+          <Suspense fallback={<NavLinks links={links} home={home} pathname={null} />}>
+            <ActiveNavLinks links={links} home={home} />
+          </Suspense>
 
-          <LanguageSwitcher />
+          <Suspense fallback={<LanguageSwitcher.Button />}>
+            <LanguageSwitcher />
+          </Suspense>
 
           <Link
             href={localePath(locale, "/cart")}
@@ -73,4 +65,27 @@ export default function Navbar() {
       </nav>
     </header>
   );
+}
+
+type NavLink = { href: string; label: string; className: string };
+
+function ActiveNavLinks(props: { links: NavLink[]; home: string }) {
+  return <NavLinks {...props} pathname={usePathname()} />;
+}
+
+function NavLinks({ links, home, pathname }: { links: NavLink[]; home: string; pathname: string | null }) {
+  return links.map((link) => {
+    const active = pathname !== null && (link.href === home ? pathname === home : pathname.startsWith(link.href));
+    return (
+      <Link
+        key={link.href}
+        href={link.href}
+        className={`${link.className} rounded-full px-3 py-2 text-sm font-medium transition ${
+          active ? "bg-forest-100 text-forest-900" : "text-forest-800 hover:bg-forest-50"
+        }`}
+      >
+        {link.label}
+      </Link>
+    );
+  });
 }
