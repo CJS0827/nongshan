@@ -6,7 +6,7 @@ import { LocaleProvider } from "@/lib/i18n/client";
 import { getDict, getLocale } from "@/lib/i18n/server";
 import "../globals.css";
 
-// 在 build 时预先生成三种语言的页面：/zh、/en、/ms
+// 在 build 时预先生成两种语言的页面：/zh、/en
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
 }

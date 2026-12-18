@@ -1,10 +1,10 @@
-// 中文（主要语言）。en.ts 和 ms.ts 必须有一模一样的结构，少了任何一项 TypeScript 会报错。
+// 中文（主要语言）。en.ts 必须有一模一样的结构，少了任何一项 TypeScript 会报错。
 
 const zh = {
   site: {
     name: "农山",
     tagline: "榴莲专用肥料",
-    description: "专为榴莲园设计的有机肥、复合肥与叶面肥，从幼树到收成全程照顾。",
+    description: "专为榴莲园准备的肥料、调节剂与病虫害防治产品，从幼树到收成全程照顾。",
     location: "马来西亚",
   },
   nav: {
@@ -40,8 +40,11 @@ const zh = {
   categories: {
     organic: "有机肥",
     compound: "复合肥",
-    foliar: "叶面肥",
     trace: "微量元素",
+    regulator: "调节剂",
+    fungicide: "菌药",
+    insecticide: "虫药",
+    adjuvant: "助剂",
   },
   stages: {
     young: { label: "幼树期", desc: "长根长叶，打好树体基础" },

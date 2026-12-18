@@ -4,14 +4,14 @@
 import { boolean, index, integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import type { Locale } from "@/lib/i18n/config";
 
-/** 一段文字的三种语言版本 */
+/** 一段文字的两种语言版本 */
 export type LocalizedText = Record<Locale, string>;
 
 // ───────────── 产品 ─────────────
 
 export const products = pgTable("products", {
   id: text("id").primaryKey(), // 网址用的 id，例如 organic-durian-25kg（建立后不能改）
-  category: text("category").notNull(), // organic | compound | foliar | trace
+  category: text("category").notNull(), // organic | compound | trace | regulator | fungicide | insecticide | adjuvant
   npk: text("npk"), // 例如 "15-15-15"，可留空
   price: integer("price").notNull(), // 单位：仙（RM85.00 = 8500）
   stock: integer("stock").notNull().default(0),
