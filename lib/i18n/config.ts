@@ -1,7 +1,7 @@
 // 语言设定：新增语言时，在这里加上代码，并在 dictionaries/ 里加一个翻译文件。
 // 这个文件不含翻译内容，proxy.ts 也会用到它。
 
-export const LOCALES = ["zh", "en", "ms"] as const;
+export const LOCALES = ["zh", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "zh";
@@ -13,21 +13,18 @@ export const LOCALE_COOKIE = "NEXT_LOCALE";
 export const LOCALE_NAMES: Record<Locale, string> = {
   zh: "中文",
   en: "English",
-  ms: "Bahasa Melayu",
 };
 
 /** 导航栏按钮上的简称 */
 export const LOCALE_SHORT: Record<Locale, string> = {
   zh: "中文",
   en: "EN",
-  ms: "BM",
 };
 
 /** <html lang> 用的语言标签 */
 export const HTML_LANG: Record<Locale, string> = {
   zh: "zh-CN",
   en: "en-MY",
-  ms: "ms-MY",
 };
 
 export function hasLocale(value: string | undefined): value is Locale {

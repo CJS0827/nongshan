@@ -3,15 +3,15 @@
 
 import type { Locale } from "@/lib/i18n/config";
 
-export type Category = "organic" | "compound" | "foliar" | "trace";
+export type Category = "organic" | "compound" | "trace" | "regulator" | "fungicide" | "insecticide" | "adjuvant";
 
 export type GrowthStage = "young" | "pre-flower" | "fruiting" | "post-harvest";
 
-export const CATEGORIES: Category[] = ["organic", "compound", "foliar", "trace"];
+export const CATEGORIES: Category[] = ["organic", "compound", "trace", "regulator", "fungicide", "insecticide", "adjuvant"];
 
 export const STAGES: GrowthStage[] = ["young", "pre-flower", "fruiting", "post-harvest"];
 
-/** 一段文字的三种语言版本 */
+/** 一段文字的两种语言版本 */
 type Text = Record<Locale, string>;
 
 export type Product = {

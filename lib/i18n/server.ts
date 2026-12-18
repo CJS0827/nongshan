@@ -1,4 +1,4 @@
-// 服务器组件用：从网址读取当前语言（/zh、/en、/ms），不用一层层传 props。
+// 服务器组件用：从网址读取当前语言（/zh、/en），不用一层层传 props。
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
 import { getDictionary, hasLocale, type Locale } from "./index";

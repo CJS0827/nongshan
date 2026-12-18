@@ -5,7 +5,7 @@ const en: Dictionary = {
     name: "Nongshan",
     tagline: "Durian Fertilizer Specialists",
     description:
-      "Organic, compound and foliar fertilizers made for durian orchards, caring for your trees from planting to harvest.",
+      "Fertilizers, growth regulators and crop protection products for durian orchards, caring for your trees from planting to harvest.",
     location: "Malaysia",
   },
   nav: {
@@ -41,8 +41,11 @@ const en: Dictionary = {
   categories: {
     organic: "Organic",
     compound: "Compound",
-    foliar: "Foliar",
     trace: "Trace Elements",
+    regulator: "Growth Regulators",
+    fungicide: "Fungicides",
+    insecticide: "Insecticides",
+    adjuvant: "Adjuvants",
   },
   stages: {
     young: { label: "Young Trees", desc: "Root and leaf growth to build a strong tree" },

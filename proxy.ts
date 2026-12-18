@@ -7,6 +7,13 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (hasLocale(pathname.split("/")[1])) return;
 
+  // 网站以前有马来文版（/ms/...），旧连结改跳到英文版
+  if (pathname === "/ms" || pathname.startsWith("/ms/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/en${pathname.slice(3)}`;
+    return NextResponse.redirect(url, 308);
+  }
+
   const saved = request.cookies.get(LOCALE_COOKIE)?.value;
   const locale = hasLocale(saved) ? saved : DEFAULT_LOCALE;
 
